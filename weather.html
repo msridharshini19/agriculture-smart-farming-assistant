@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Weather</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:1s;
+color:white;
+}
+
+/* THEMES */
+
+.sunny{background:linear-gradient(120deg,#f6d365,#fda085);}
+.cloudy{background:linear-gradient(120deg,#bdc3c7,#2c3e50);}
+.rainy{background:linear-gradient(120deg,#4facfe,#00f2fe);}
+.night{background:linear-gradient(120deg,#141e30,#243b55);}
+
+/* CARD */
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:20px;
+text-align:center;
+width:360px;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+h1{
+margin-bottom:20px;
+}
+
+input{
+width:85%;
+padding:12px;
+border:none;
+border-radius:10px;
+margin-top:10px;
+font-size:16px;
+}
+
+button{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:white;
+color:black;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.result{
+margin-top:25px;
+}
+
+.temp{
+font-size:40px;
+font-weight:bold;
+}
+
+.icon{
+font-size:55px;
+margin-bottom:10px;
+}
+
+</style>
+</head>
+
+<body class="
+{% if weather %}
+    {% if 'Sunny' in weather.desc %} sunny
+    {% elif 'Rainy' in weather.desc %} rainy
+    {% elif 'Cloudy' in weather.desc %} cloudy
+    {% else %} night
+    {% endif %}
+{% else %}
+cloudy
+{% endif %}
+">
+
+<div class="card">
+
+<h1>🌦 Smart Weather Forecast</h1>
+
+<form method="POST">
+<input type="text" name="city" placeholder="Enter City..." required>
+<br>
+<button>Check Weather</button>
+</form>
+
+{% if weather %}
+<div class="result">
+
+<div class="icon">
+{% if "Sunny" in weather.desc %} ☀️
+{% elif "Rainy" in weather.desc %} 🌧️
+{% elif "Cloudy" in weather.desc %} ☁️
+{% else %} 🌙
+{% endif %}
+</div>
+
+<h2>{{ weather.city }}</h2>
+<div class="temp">{{ weather.temp }}°C</div>
+<p>{{ weather.desc }}</p>
+
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>

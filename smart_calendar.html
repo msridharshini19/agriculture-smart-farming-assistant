@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Smart Crop Calendar</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#0f9b0f,#1d976c);
+color:white;
+}
+
+.container{
+width:520px;
+margin:auto;
+margin-top:70px;
+background:white;
+color:black;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+label{
+font-weight:bold;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0 15px 0;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#28a745;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e7e34;
+}
+
+.result{
+margin-top:20px;
+padding:20px;
+background:#f4f4f4;
+border-radius:10px;
+}
+
+.result h3{
+text-align:center;
+margin-bottom:15px;
+}
+
+.result p{
+margin:8px 0;
+font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🌾 Smart Crop Calendar</h2>
+
+<form method="POST">
+
+<label>Select Crop</label>
+
+<select name="crop" required>
+
+<option value="">-- Select Crop --</option>
+
+<option>Rice</option>
+<option>Maize</option>
+<option>Tomato</option>
+<option>Wheat</option>
+<option>Sugarcane</option>
+<option>Cotton</option>
+<option>Potato</option>
+<option>Onion</option>
+<option>Groundnut</option>
+<option>Sunflower</option>
+<option>Soybean</option>
+<option>Banana</option>
+
+</select>
+
+<label>Select Soil Type</label>
+
+<select name="soil" required>
+
+<option value="">-- Select Soil --</option>
+
+<option>Clay</option>
+<option>Sandy</option>
+<option>Loamy</option>
+<option>Silty</option>
+<option>Peaty</option>
+<option>Chalky</option>
+<option>Black Soil</option>
+<option>Red Soil</option>
+<option>Alluvial Soil</option>
+<option>Laterite Soil</option>
+
+</select>
+
+<label>Location (City)</label> <input type="text" name="location" placeholder="Enter your city" required>
+
+<label>Sowing Date</label> <input type="date" name="date" required>
+
+<button type="submit">Generate Crop Schedule</button>
+
+</form>
+
+{% if schedule %}
+
+<div class="result">
+
+<h3>{{schedule.crop}} Farming Schedule</h3>
+
+<p>🌱 <b>Sowing Date:</b> {{schedule.sow}}</p>
+
+<p>💧 <b>Irrigation Date:</b> {{schedule.irrigation}}</p>
+
+<p>🌿 <b>Fertilizer Date:</b> {{schedule.fertilizer}}</p>
+
+<p>🌾 <b>Harvest Date:</b> {{schedule.harvest}}</p>
+
+<p>🌡 <b>Temperature:</b> {{schedule.temp}} °C</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Agri Store</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(135deg,#1d976c,#2c3e50);
+color:white;
+}
+
+header{
+text-align:center;
+padding:25px;
+font-size:34px;
+font-weight:bold;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.card{
+background:white;
+color:black;
+border-radius:12px;
+padding:15px;
+text-align:center;
+box-shadow:0 6px 15px rgba(0,0,0,0.3);
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+}
+
+button{
+margin-top:10px;
+padding:10px 18px;
+border:none;
+border-radius:8px;
+background:#28a745;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+<script>
+
+function addToCart(name,price){
+
+localStorage.setItem("cartName",name);
+localStorage.setItem("cartPrice",price);
+
+window.location.href="/cart";
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>🌾 Smart Agriculture Store</header>
+
+<div class="container">
+
+<script>
+
+const products = [
+
+["Tomato Seeds","tomato_seeds.jpg",120],
+["Brinjal Seeds","brinjal_seeds.jpg",130],
+["Chilli Seeds","chilli_seeds.jpg",140],
+["Onion Seeds","onion_seeds.jpg",110],
+["Carrot Seeds","carrot_seeds.jpg",150],
+
+["Cabbage Seeds","cabbage_seeds.jpg",140],
+["Cauliflower Seeds","cauliflower_seeds.jpg",160],
+["Spinach Seeds","spinach_seeds.jpg",90],
+["Coriander Seeds","coriander_seeds.jpg",100],
+["Okra Seeds","okra_seeds.jpg",120],
+
+["Organic Fertilizer","organic_fertilizer.jpg",450],
+["Vermicompost","vermicompost.jpg",400],
+["Bio Fertilizer","bio_fertilizer.jpg",350],
+["Urea Fertilizer","urea_fertilizer.jpg",300],
+["Potash Fertilizer","potash_fertilizer.jpg",320],
+
+["Liquid Fertilizer","liquid_fertilizer.jpg",500],
+["Seaweed Fertilizer","seaweed_fertilizer.jpg",550],
+["Compost Mix","compost_mix.jpg",420],
+["Soil Conditioner","soil_conditioner.jpg",380],
+["Plant Nutrient Mix","plant_nutrient_mix.jpg",460],
+
+["Neem Oil Spray","neem_oil.jpg",250],
+["Bio Pesticide","bio_pesticide.jpg",270],
+["Fungicide Spray","fungicide.jpg",300],
+["Insect Killer","insect_killer.jpg",280],
+["Weed Control Spray","weed_control.jpg",260],
+
+["Plant Protector","plant_protector.jpg",290],
+["Crop Shield Spray","crop_shield.jpg",310],
+["Leaf Shine Spray","leaf_shine.jpg",200],
+["Pest Control Spray","pest_control.jpg",240],
+["Garden Spray","garden_spray.jpg",230],
+
+["Garden Tool Kit","garden_toolkit.jpg",900],
+["Hand Trowel","hand_trowel.jpg",350],
+["Pruning Shears","pruning_shears.jpg",450],
+["Watering Can","watering_can.jpg",500],
+["Garden Hose","garden_hose.jpg",600],
+
+["Spray Pump","spray_pump.jpg",1200],
+["Soil Tester","soil_tester.jpg",1500],
+["Seed Planter","seed_planter.jpg",700],
+["Garden Gloves","garden_gloves.jpg",200],
+["Plant Cutter","plant_cutter.jpg",300],
+
+["Drip Irrigation Kit","drip_irrigation.jpg",2000],
+["Sprinkler Set","sprinkler_set.jpg",1500],
+["Water Timer","water_timer.jpg",800],
+["Grow Bags","grow_bags.jpg",250],
+["Plant Pots","plant_pots.jpg",350],
+
+["Shade Net","shade_net.jpg",1200],
+["Mulching Sheet","mulching_sheet.jpg",900],
+["Greenhouse Cover","greenhouse_cover.jpg",2200],
+["Cocopeat Block","cocopeat.jpg",180],
+["Hydroponic Kit","hydroponic_kit.jpg",3000]
+
+];
+
+for(let i=0;i<products.length;i++){
+
+document.write(`
+
+<div class="card">
+
+<img src="/static/images/${products[i][1]}">
+
+<h3>${products[i][0]}</h3>
+
+<p>₹${products[i][2]}</p>
+
+<button onclick="addToCart('${products[i][0]}','${products[i][2]}')">
+Add to Cart
+</button>
+
+</div>
+
+`);
+
+}
+
+</script>
+
+</div>
+
+</body>
+</html>

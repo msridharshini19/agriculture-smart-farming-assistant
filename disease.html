@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Plant Disease Detection</title>
+
+<style>
+
+/* ===== BODY ===== */
+body{
+margin:0;
+font-family: 'Poppins', sans-serif;
+background: radial-gradient(circle at top,#1a2a6c,#16222a,#0f2027);
+color:white;
+overflow-x:hidden;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 60px;
+}
+
+.logo{
+font-size:26px;
+font-weight:600;
+letter-spacing:1px;
+color:#7df9ff;
+}
+
+.navbar a{
+text-decoration:none;
+color:white;
+margin-left:25px;
+font-size:16px;
+opacity:0.8;
+transition:0.3s;
+}
+
+.navbar a:hover{
+opacity:1;
+color:#7df9ff;
+}
+
+/* ===== CENTER CONTENT ===== */
+.main{
+height:80vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+/* TITLE */
+.main h1{
+font-size:48px;
+font-weight:600;
+margin-bottom:10px;
+}
+
+.main p{
+opacity:0.7;
+margin-bottom:40px;
+}
+
+/* ===== FLOATING UPLOAD AREA ===== */
+.upload-area{
+background:rgba(255,255,255,0.05);
+padding:60px 80px;
+border-radius:30px;
+backdrop-filter:blur(20px);
+transition:0.4s;
+}
+
+.upload-area:hover{
+transform:translateY(-8px);
+background:rgba(255,255,255,0.08);
+}
+
+input[type=file]{
+color:white;
+font-size:16px;
+margin-top:15px;
+}
+
+/* ===== BUTTON ===== */
+button{
+margin-top:30px;
+padding:16px 45px;
+font-size:18px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:linear-gradient(90deg,#7df9ff,#00ffa6);
+color:black;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+/* ===== RESULT ===== */
+.result{
+margin-top:40px;
+font-size:26px;
+animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.result img{
+margin-top:25px;
+width:360px;
+border-radius:20px;
+box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">🌱 AgroSmart</div>
+
+<div>
+<a href="/dashboard">Dashboard</a>
+<a href="/logout">Logout</a>
+</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h1>Plant Disease Detection</h1>
+<p>Upload a leaf image and identify plant health instantly</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="upload-area">
+<h3>Select Leaf Image</h3>
+<input type="file" name="leaf_image" required>
+</div>
+
+<button type="submit">Analyze Leaf</button>
+
+</form>
+
+<!-- RESULT SECTION -->
+{% if prediction is defined %}
+<div class="result">
+
+<h2>Prediction Result:</h2>
+
+{% if prediction %}
+<b>{{ prediction }}</b>
+{% else %}
+<b>No disease detected / Prediction failed</b>
+{% endif %}
+
+{% if image_file %}
+<br>
+<img src="{{ url_for('static', filename='uploads/' + image_file) }}">
+{% endif %}
+
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AgroSmart </title>
+
+<style>
+
+/* ===== BODY ===== */
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(12px);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#00ffae;
+}
+
+/* NAV BUTTONS */
+.nav-links a{
+    text-decoration:none;
+    margin-left:15px;
+    padding:10px 22px;
+    border-radius:25px;
+    font-weight:bold;
+    color:white;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2);
+    transition:0.35s;
+}
+
+.nav-links a:hover{
+    background:#00ffae;
+    color:black;
+    box-shadow:0 0 15px #00ffae;
+    transform:scale(1.08);
+}
+
+/* ===== HERO ===== */
+.hero{
+    text-align:center;
+    margin-top:60px;
+}
+
+.hero h1{
+    font-size:60px;
+    color:#00ffae;
+    text-shadow:0 0 20px #00ffae;
+}
+
+.hero p{
+    font-size:18px;
+    opacity:0.9;
+}
+
+/* ===== CARDS CONTAINER ===== */
+.container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:45px;
+    padding:70px;
+}
+
+/* ===== CARD ===== */
+.card{
+    width:320px;
+    padding:45px 30px;
+    border-radius:25px;
+    text-align:center;
+    transition:0.4s;
+    cursor:pointer;
+}
+
+/* DIFFERENT COLORS */
+.card:nth-child(1){
+    background:linear-gradient(135deg,#11998e,#38ef7d);
+}
+
+.card:nth-child(2){
+    background:linear-gradient(135deg,#fc466b,#3f5efb);
+}
+
+.card:nth-child(3){
+    background:linear-gradient(135deg,#36d1dc,#5b86e5);
+}
+
+.card:nth-child(4){
+    background:linear-gradient(135deg,#f7971e,#ffd200);
+    color:black;
+}
+
+/* HOVER EFFECT */
+.card:hover{
+    transform:translateY(-15px) scale(1.08);
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+.card h2{
+    font-size:24px;
+}
+
+.card p{
+    font-size:15px;
+    margin-top:10px;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:20px;
+    display:inline-block;
+    padding:12px 26px;
+    border-radius:30px;
+    background:white;
+    color:black;
+    font-weight:bold;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:25px;
+    opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">🌾 AgroSmart AI</div>
+
+    <div class="nav-links">
+        <a href="/">🏠 Home</a>
+        <a href="/login">🔐 Login</a>
+        <a href="/register">📝 Register</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>AI Powered Smart Agriculture</h1>
+    <p>Crop • Disease • Weather • Store</p>
+</div>
+
+<!-- MODULE CARDS -->
+<div class="container">
+
+<div class="card" onclick="location.href='/crop'">
+<h2>🌱 Crop Recommendation</h2>
+<p>Best crop suggestion using AI soil analysis.</p>
+<div class="btn">Explore</div>
+</div>
+
+<div class="card" onclick="location.href='/disease'">
+<h2>🍃 Disease Prediction</h2>
+<p>Upload plant image & detect diseases instantly.</p>
+<div class="btn">Explore</div>
+</div>
+
+<div class="card" onclick="location.href='/weather'">
+<h2>☁ Weather Prediction</h2>
+<p>Smart farming weather forecast system.</p>
+<div class="btn">Explore</div>
+</div>
+
+<div class="card" onclick="location.href='/store'">
+<h2>🛒 Agricultural Store</h2>
+<p>Buy seeds, fertilizers & farming tools online.</p>
+<div class="btn">Explore</div>
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 AgroSmart AI | Developed by Dharshu 🌾
+</div>
+
+</body>
+</html>

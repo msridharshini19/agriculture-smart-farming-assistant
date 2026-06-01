@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>AI Farming Assistant</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#1d976c,#93f9b9);
+}
+
+.container{
+width:600px;
+margin:auto;
+margin-top:60px;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2{
+text-align:center;
+}
+
+.chatbox{
+height:300px;
+overflow-y:auto;
+border:1px solid #ccc;
+padding:10px;
+border-radius:8px;
+margin-bottom:15px;
+background:#f9f9f9;
+}
+
+.user{
+text-align:right;
+margin:8px 0;
+}
+
+.bot{
+text-align:left;
+margin:8px 0;
+}
+
+input{
+width:80%;
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 18px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e7e34;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🤖 AI Farming Assistant</h2>
+
+<div class="chatbox" id="chatbox">
+
+{% if question %}
+
+<div class="user"><b>You:</b> {{question}}</div>
+<div class="bot"><b>AI:</b> {{answer}}</div>
+{% endif %}
+
+</div>
+
+<form method="POST">
+
+<input type="text" name="question" placeholder="Ask farming question..." required>
+
+<button type="submit">Ask</button>
+
+</form>
+<br>
+
+<a href="/dashboard">
+<button type="button" style="background:#007bff;">
+⬅ Back to Dashboard
+</button>
+</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TerraBloom Dashboard</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:rgba(0,0,0,0.35);
+backdrop-filter:blur(12px);
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+color:#00ffc3;
+}
+
+.nav-buttons a{
+text-decoration:none;
+margin-left:15px;
+padding:10px 24px;
+border-radius:25px;
+background:linear-gradient(45deg,#00ffc3,#00aaff);
+color:black;
+font-weight:bold;
+transition:0.3s;
+}
+
+.nav-buttons a:hover{
+transform:scale(1.1);
+}
+
+/* WELCOME */
+
+.welcome{
+text-align:center;
+margin-top:35px;
+}
+
+.welcome h1{
+font-size:42px;
+color:#00ffc3;
+}
+
+/* GRID */
+
+.container{
+padding:60px;
+}
+
+.row{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-bottom:40px;
+flex-wrap:wrap;
+}
+
+/* BIG CARD */
+
+.card{
+width:320px;
+height:190px;
+border-radius:24px;
+padding:25px;
+cursor:pointer;
+transition:0.4s;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.card:hover{
+transform:translateY(-12px) scale(1.05);
+box-shadow:0 20px 45px rgba(0,0,0,0.5);
+}
+
+.card h2{
+margin:0;
+font-size:22px;
+}
+
+.card p{
+opacity:0.85;
+font-size:14px;
+margin-top:8px;
+}
+
+/* EXPLORE BUTTON STYLE */
+
+.explore{
+align-self:flex-start;
+background:white;
+color:black;
+padding:8px 18px;
+border-radius:20px;
+font-size:14px;
+font-weight:bold;
+}
+
+/* BIG FINAL CARD */
+
+.big{
+width:520px;
+height:210px;
+}
+
+/* COLORS */
+
+.c1{background:linear-gradient(45deg,#00c853,#69f0ae);}
+.c2{background:linear-gradient(45deg,#ff4081,#7c4dff);}
+.c3{background:linear-gradient(45deg,#40c4ff,#448aff);}
+.c4{background:linear-gradient(45deg,#ffb300,#ff6f00);}
+.c5{background:linear-gradient(45deg,#ff7043,#ff5252);}
+.c6{background:linear-gradient(45deg,#76ff03,#64dd17);}
+.c7{background:linear-gradient(45deg,#7e57c2,#5c6bc0);}
+.c8{background:linear-gradient(45deg,#00e5ff,#2979ff);}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">🌱 TerraBloom</div>
+
+<div class="nav-buttons">
+<a href="/">Home</a>
+<a href="/logout">Logout</a>
+</div>
+</div>
+
+<!-- WELCOME -->
+<div class="welcome">
+<h1>👋 Welcome, {{ username }}</h1>
+<p>Your Complete Smart Agriculture Dashboard</p>
+</div>
+
+<div class="container">
+
+<!-- ROW 1 -->
+<div class="row">
+
+<div class="card c1" onclick="location.href='/crop'">
+<div>
+<h2>🌱 Crop Recommendation</h2>
+<p>Find the best crop based on soil and climate conditions.</p>
+</div>
+<div class="explore">Explore →</div>
+</div>
+
+<div class="card c2" onclick="location.href='/disease'">
+<div>
+<h2>🍃 Disease Prediction</h2>
+<p>Detect plant diseases using smart AI analysis.</p>
+</div>
+<div class="explore">Explore →</div>
+</div>
+
+<div class="card c3" onclick="location.href='/weather'">
+<div>
+<h2>☁ Weather Prediction</h2>
+<p>Check upcoming weather forecasts for farming decisions.</p>
+</div>
+<div class="explore">Explore →</div>
+</div>
+
+<div class="card c4" onclick="location.href='/store'">
+<div>
+<h2>🛒 Agricultural Store</h2>
+<p>Explore seeds, fertilizers and farming tools.</p>
+</div>
+<div class="explore">Explore →</div>
+</div>
+
+</div>
+
+<!-- ROW 2 -->
+<div class="row">
+
+<div class="card c5" onclick="location.href='/smart_calendar'">
+<div>
+<h2>📅 Smart Crop Calendar</h2>
+<p>Plan sowing and harvesting with intelligent scheduling.</p>
+</div>
+<div class="explore">Explore →</div>
+</div>
+
+<div class="card c6" onclick="location.href='/yield'">
+<div>
+<h2>📈 Yield Prediction</h2>
+<p>Estimate crop production using ML models.</p>
+</div>
+<div class="explore">Explore →</div>
+</div>
+
+<div class="card c7" onclick="location.href='/market'">
+<div>
+<h2>💰 Market Price Prediction</h2>
+<p>Know future crop prices for better profit planning.</p>
+</div>
+<div class="explore">Explore →</div>
+</div>
+
+</div>
+
+<!-- ROW 3 -->
+<div class="row">
+
+<div class="card big c8" onclick="location.href='/assistant'">
+<div>
+<h2>🤖 AI Farming Assistant</h2>
+<p>Ask farming questions and get smart AI guidance instantly.</p>
+</div>
+<div class="explore">Explore →</div>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

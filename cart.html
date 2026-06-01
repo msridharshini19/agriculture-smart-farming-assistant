@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Cart</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(135deg,#1d976c,#2c3e50);
+color:white;
+}
+
+.container{
+width:60%;
+margin:auto;
+margin-top:60px;
+background:white;
+color:black;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+.product{
+margin-top:20px;
+padding:20px;
+background:#f3f3f3;
+border-radius:10px;
+}
+
+.name{
+font-size:22px;
+font-weight:bold;
+}
+
+.price{
+font-size:20px;
+color:green;
+margin-top:10px;
+}
+
+button{
+margin-top:20px;
+padding:12px 20px;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+.pay{
+background:#28a745;
+color:white;
+}
+
+.back{
+background:#555;
+color:white;
+margin-left:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🛒 Your Cart</h1>
+
+<div class="product">
+
+<div class="name" id="name"></div>
+
+<div class="price" id="price"></div>
+
+</div>
+
+<button class="pay" onclick="goPayment()">Proceed to Payment</button>
+
+<button class="back" onclick="goStore()">Back to Store</button>
+
+</div>
+
+<script>
+
+let name = localStorage.getItem("cartName");
+let price = localStorage.getItem("cartPrice");
+
+if(name){
+
+document.getElementById("name").innerText = name;
+document.getElementById("price").innerText = "Price : ₹ " + price;
+
+}else{
+
+document.getElementById("name").innerText = "Your cart is empty";
+
+}
+
+function goPayment(){
+
+window.location.href="/payment";
+
+}
+
+function goStore(){
+
+window.location.href="/store";
+
+}
+
+</script>
+
+</body>
+</html>

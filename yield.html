@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Yield Prediction</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#11998e,#38ef7d);
+color:white;
+}
+
+.container{
+width:480px;
+margin:auto;
+margin-top:80px;
+background:white;
+color:black;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+label{
+font-weight:bold;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e7e34;
+}
+
+.result{
+margin-top:20px;
+background:#f2f2f2;
+padding:15px;
+border-radius:10px;
+text-align:center;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📈 Crop Yield Prediction</h2>
+
+<form method="POST">
+
+<label>Crop</label> <select name="crop" required>
+
+<option>Rice</option>
+<option>Maize</option>
+<option>Tomato</option>
+<option>Wheat</option>
+</select>
+
+<label>Soil Type</label> <select name="soil" required>
+
+<option>Clay</option>
+<option>Sandy</option>
+<option>Loamy</option>
+</select>
+
+<label>Land Size (Acre)</label> <input type="number" name="land" step="0.1" required>
+
+<label>Rainfall (mm)</label> <input type="number" name="rainfall" required>
+
+<label>Temperature (°C)</label> <input type="number" name="temp" required>
+
+<button type="submit">Predict Yield</button>
+
+</form>
+
+{% if result %}
+
+<div class="result">
+🌾 Expected Yield: <b>{{result}} kg</b>
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
